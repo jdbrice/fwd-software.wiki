@@ -7,7 +7,7 @@ Welcome to the fwd-software wiki!
 - [ ] (OSU student) Fwd Tracking : FST Track finding in Field On
 - [ ] (Daniel) Fwd Tracking : code-driven config
 - [ ] Pico Dst Integration
-  - [ ] Meeting, invite Grigory for discussion
+  - [x] Meeting, invite Grigory for discussion
   - [ ] FCS Hits and Clusters
   - [ ] Ftt Points
   - [ ] Fst Points
@@ -19,6 +19,7 @@ Welcome to the fwd-software wiki!
   - [ ] J/psi analysis on data, basic QA
 
 ## Productions and locations
+- Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
 - Full Low-Lumi Zero Field production (private, 2023-11-02) :
 - Small Low-Lumi Zero Field production (2023-10-27) : 
 - Field on Low-Lumi production (standard mid-rapidity only) : 
