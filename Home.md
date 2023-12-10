@@ -20,7 +20,12 @@ Welcome to the fwd-software wiki!
 
 ## Productions and locations
 - Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
+- Production of Run22 p+p : `get_file_list.pl -delim / -keys path,filename -cond  production=P23if,trgsetupname=production_pp500_2022,filetype=daq_reco_mudst,storage=local -limit 100`
+
 - Full Low-Lumi Zero Field production (private, 2023-11-02) :
 - Small Low-Lumi Zero Field production (2023-10-27) : 
 - Field on Low-Lumi production (standard mid-rapidity only) : 
 - Field on Low-Lumi production (standard mid-rapidity + Fwd after burner) : 
+
+ 
+
