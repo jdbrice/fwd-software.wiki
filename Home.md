@@ -18,6 +18,24 @@ Welcome to the fwd-software wiki!
   - [ ] J/psi analysis (simulation closure)
   - [ ] J/psi analysis on data, basic QA
 
+## Accessing up-to-date code
+Up-to-date private codes (not yet in STAR StRoot) can be found at https://github.com/jdbrice/star-sw-1
+
+Note: The `main` branch is kept in sync with the star-bel repo. The `dev` branch has all of the new codes for FWD development:
+
+```
+git clone --no-checkout https://github.com/jdbrice/star-sw-1 star-sw-fwd
+cd star-sw-fwd
+
+git config core.sparseCheckout true
+echo "StRoot/StFwd*" >> .git/info/sparse-checkout
+echo "StRoot/StFtt*" >> .git/info/sparse-checkout
+echo "StRoot/StFst*" >> .git/info/sparse-checkout
+echo "StRoot/StFcs*" >> .git/info/sparse-checkout
+
+git checkout dev
+```
+
 ## Productions and locations
 - Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
 - Production of Run22 p+p : `get_file_list.pl -delim / -keys path,filename -cond  production=P23if,trgsetupname=production_pp500_2022,filetype=daq_reco_mudst,storage=local -limit 100`
