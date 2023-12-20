@@ -36,6 +36,50 @@ echo "StRoot/StFcs*" >> .git/info/sparse-checkout
 git checkout dev
 ```
 
+## Running single particle gun
+```
+ln -s StRoot/StFwdTrackMaker/macros/sim/ .
+./sim/gen <nEvents> <pid>
+```
+this will generate a `sim.fzd` file
+
+## Ideal tracking (use truth info)
+The scripts below will run `sim.fzd` in the project root directory.
+You can then run the ideal tracking (MC track finding + MC momentum as fit seed) with:
+```
+./sim/ideal-sim-ftt-seed <nEvents>
+```
+OR
+for FST seed finding:
+```
+./sim/ideal-sim-fst-seed <nEvents>
+```
+
+## Realistic tracking on simulation
+Realistic tracking does not use any truth information. It performs CA track finding from FST or FTT hits (per config).
+It performs track fitting using the seed points with a circle fit to determine initial momentum for the fit.
+The scripts below will run `sim.fzd` in the project root directory.
+```
+./sim/real-sim-ftt-seed <nEvents>
+```
+OR for FST seed finding
+```
+./sim/real-sim-fst-seed <nEvents>
+```
+
+## Simulating J/psi
+```sh
+./sim/jpsi <nEvents>
+```
+This script can simulate $J/\psi \rightarrow e^+e^-$ or $J/\psi \rightarrow \mu^+\mu^-$ (change the `decayToElectrons` parameter.
+Then you can run tracking and analysis (`StFwdJPSiMaker`) with:
+```sh
+root4star -b -q -l 'sim/jpsi_ana.C(<nEvents>, "Output_JPSI.root", false, true, false )' >& LOG.log
+```
+
+## Running Pythia (WIP)
+How to run Pythia for the FWD tracking...
+
 ## Productions and locations
 - Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
 - Production of Run22 p+p : `get_file_list.pl -delim / -keys path,filename -cond  production=P23if,trgsetupname=production_pp500_2022,filetype=daq_reco_mudst,storage=local -limit 100`
