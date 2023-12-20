@@ -80,6 +80,26 @@ root4star -b -q -l 'sim/jpsi_ana.C(<nEvents>, "Output_JPSI.root", false, true, f
 ## Running Pythia (WIP)
 How to run Pythia for the FWD tracking...
 
+## Running locally (using docker)
+install and configure docker.
+Then run this from within the code directory (`star-sw-fwd`):
+```
+docker run --rm -ti  -v `pwd`:/work/ --name fwd ghcr.io/star-bnl/star-sw:SL23f_0-root5-gcc11
+```
+
+The first time this will pull and extract the `ghcr.io/star-bnl/star-sw:SL23f_0-root5-gcc11` image. If for some reason this image no longer works, you can find pre-built images at: https://github.com/star-bnl/star-sw/pkgs/container/star-sw
+just update the tag (e.g. `SL23f_0-root5-gcc11` above) with some recent tag from the webpage. 
+
+inside the container:
+```
+cd /work/
+export LD_LIBRARY_PATH=".sl79_gcc11/LIB:$LD_LIBRARY_PATH"
+cons
+
+root4star -b -q -l ...
+```
+Note: the `LD_LIBRARY_PATH` must be updated as above or the local code will not be seen by running scripts. If you use a different image, check the local build cache and update it (if different from `.sl79_gcc11` as above).
+
 ## Productions and locations
 - Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
 - Production of Run22 p+p : `get_file_list.pl -delim / -keys path,filename -cond  production=P23if,trgsetupname=production_pp500_2022,filetype=daq_reco_mudst,storage=local -limit 100`
