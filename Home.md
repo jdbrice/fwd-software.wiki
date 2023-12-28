@@ -1,28 +1,29 @@
 Welcome to the fwd-software wiki!
 
 ## TODO
-- [ ] (Daniel) Production : Must -> StEvent util code for productions with only MuDst. Needed for running Fwd Tracking after burner (because Ftt Point maker is not integrated)
+- [ ] Add scripts / directions to Wiki for running Pythia with FWD codes 
+- [o] Pico Dst Integration
+  - [x] Meeting, invite Grigory for discussion
+  - [ ] FCS Hits 
+  - [x] FCS Clusters
+  - [ ] Ftt Points
+  - [ ] Fst Points
+  - [x] Fwd Tracks
+  - [ ] Associations between FWD tracks and FCS clusters
+- [o] J/psi analysis
+  - [ ] Prediction of events needed for a J/psi peak 
+  - [x] J/psi analysis (simulation closure)
+  - [ ] J/psi analysis on data, basic QA
 - [ ] (Zhen) StRoot: Integration of sTGC point maker
 - [ ] (Zhen) StRoot: Integration of sTGC slow sim
 - [ ] (OSU student) Fwd Tracking : FST Track finding in Field On
-- [ ] (Daniel) Fwd Tracking : code-driven config
-- [ ] Pico Dst Integration
-  - [x] Meeting, invite Grigory for discussion
-  - [ ] FCS Hits and Clusters
-  - [ ] Ftt Points
-  - [ ] Fst Points
-  - [ ] Fwd Tracks
-  - [ ] How to handle GenFit tracks?
-- [ ] J/psi analysis
-  - [ ] Prediction of events needed for a J/psi peak 
-  - [ ] J/psi analysis (simulation closure)
-  - [ ] J/psi analysis on data, basic QA
+- [x] (Daniel) Production : Must -> StEvent util code for productions with only MuDst. Needed for running Fwd Tracking after burner (because Ftt Point maker is not integrated)
+- [x] (Daniel) Fwd Tracking : code-driven config
 
 ## Accessing up-to-date code
-Up-to-date private codes (not yet in STAR StRoot) can be found at https://github.com/jdbrice/star-sw-1
+Up-to-date private codes (not yet in STAR StRoot) can be found at https://github.com/jdbrice/star-sw-1 
 
-Note: The `main` branch is kept in sync with the star-bel repo. The `dev` branch has all of the new codes for FWD development:
-
+The `dev` branch has all of the new codes for FWD development:
 ```
 git clone --no-checkout https://github.com/jdbrice/star-sw-1 star-sw-fwd
 cd star-sw-fwd
@@ -32,9 +33,14 @@ echo "StRoot/StFwd*" >> .git/info/sparse-checkout
 echo "StRoot/StFtt*" >> .git/info/sparse-checkout
 echo "StRoot/StFst*" >> .git/info/sparse-checkout
 echo "StRoot/StFcs*" >> .git/info/sparse-checkout
+echo "StRoot/StMu*" >> .git/info/sparse-checkout
+echo "StRoot/StEvent*" >> .git/info/sparse-checkout
+echo "StRoot/StPico*" >> .git/info/sparse-checkout
 
 git checkout dev
 ```
+
+Note: The `main` branch is kept in sync with the star-bnl repo.
 
 ## Running single particle gun
 ```
@@ -81,7 +87,7 @@ root4star -b -q -l 'sim/jpsi_ana.C(<nEvents>, "Output_JPSI.root", false, true, f
 How to run Pythia for the FWD tracking...
 
 ## Running locally (using docker)
-install and configure docker.
+First, install and configure docker.
 Then run this from within the code directory (`star-sw-fwd`):
 ```
 docker run --rm -ti  -v `pwd`:/work/ --name fwd ghcr.io/star-bnl/star-sw:SL23f_0-root5-gcc11
@@ -103,11 +109,6 @@ Note: the `LD_LIBRARY_PATH` must be updated as above or the local code will not 
 ## Productions and locations
 - Small Low-lumi Zero Field production (private with Fwd) : /gpfs01/star/pwg_tasks/FwdCalib/PROD/ZeroField-10-05-2023-32bit
 - Production of Run22 p+p : `get_file_list.pl -delim / -keys path,filename -cond  production=P23if,trgsetupname=production_pp500_2022,filetype=daq_reco_mudst,storage=local -limit 100`
-
-- Full Low-Lumi Zero Field production (private, 2023-11-02) :
-- Small Low-Lumi Zero Field production (2023-10-27) : 
-- Field on Low-Lumi production (standard mid-rapidity only) : 
-- Field on Low-Lumi production (standard mid-rapidity + Fwd after burner) : 
 
  
 
